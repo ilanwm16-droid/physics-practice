@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שאלה בחשמל: לוחות וכדורים מוליכים</title>
+<meta name="claude:search" content="An electrostatics exam question in Hebrew, in the style of an Israeli physics matriculation exam. A charged particle accelerates between parallel plates, then flies through two tiny holes in a charged hollow conducting sphere. Includes a labelled diagram, graded sub-questions with points, and a hidden worked solution.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0e1a);--ink:light-dark(#14161c,#e8eaf2);--mute:light-dark(#5b6070,#9aa0b4);--acc:light-dark(#1240e0,#7d9bff);--zone:light-dark(#eef2ff,#141a33);--line:light-dark(#d5dbef,#2a3257);--pos:light-dark(#c62828,#ff7b7b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Heebo,Arial,sans-serif;overflow-x:clip}
+header{background:var(--acc);color:#fff;padding:22px 16px}
+header div,main{max-width:900px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:800}
+header p{margin:0;opacity:.9}
+main{padding:20px 16px 60px}
+h2{font-size:22px;margin:34px 0 8px;color:var(--acc)}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap;font-weight:500}
+figure{margin:18px 0;background:var(--zone);border-radius:10px;padding:10px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--mute);text-align:center}
+.data{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:14px 0}
+.data div{background:var(--zone);border-radius:8px;padding:8px 12px}
+.data b{display:block;font-size:14px;color:var(--mute);font-weight:500}
+.data span{font-size:19px}
+.note{font-size:15px;color:var(--mute);border-inline-start:3px solid var(--line);padding-inline-start:12px}
+ol{padding-inline-start:26px}
+li{margin:8px 0}
+.pts{float:inline-end;font-size:14px;color:var(--mute);margin-inline-start:10px}
+.choices{display:flex;flex-wrap:wrap;gap:10px 28px;margin:8px 0}
+details{margin-top:40px;border:2px solid var(--acc);border-radius:10px;padding:0 16px}
+summary{cursor:pointer;font-weight:700;font-size:19px;padding:14px 0;color:var(--acc);min-height:44px}
+summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+details h3{font-size:17px;margin:22px 0 4px}
+details p{margin:4px 0}
+.ans{color:var(--acc);font-weight:700}
+</style>
+</head>
+<body>
+<a href="./" dir="ltr" style="display:block;padding:10px 16px;font:600 15px Heebo,Arial,sans-serif;color:#fff;background:#0b2a9e;text-decoration:none">← На главную</a>
+<header><div>
+<h1>שאלה 2: חלקיק טעון עובר דרך כדור מוליך</h1>
+<p>לוחות מקבילים וכדור מוליך טעון · שאלת תרגול בסגנון בגרות</p>
+</div></header>
+<main>
+
+<p>בתרשים שלפניך מתוארת מערכת הכוללת: שני לוחות מתכתיים מקבילים <b>(1)</b> ו-<b>(2)</b> וכדור מתכתי <b>חלול</b> בעל דופן דקה, שמרכזו בנקודה <b>C</b> ורדיוסו R. הכדור טעון במטען חיובי <span class="m">Q = +4 nC</span>, הפרוס על פניו.</p>
+<p>בדופן הכדור החלול יש שני פתחים זעירים, <b>B</b> ו-<b>B'</b>, הנמצאים זה מול זה. הנקודות O, A, B, C, B' ו-F נמצאות כולן על אותו קו ישר.</p>
+
+<figure>
+<svg viewBox="0 0 900 330" direction="ltr" role="img" aria-label="תרשים המערכת: לוחות, כדור מוליך חלול עם שני פתחים" font-family="Heebo,Arial,sans-serif" font-size="18">
+ <g stroke="var(--ink)" stroke-width="3">
+  <line x1="60" y1="60" x2="60" y2="300"/>
+  <line x1="110" y1="60" x2="110" y2="192"/>
+  <line x1="110" y1="208" x2="110" y2="300"/>
+ </g>
+ <g fill="var(--ink)">
+  <text x="60" y="50" text-anchor="middle">(1)</text>
+  <text x="110" y="50" text-anchor="middle">(2)</text>
+  <circle cx="85" cy="200" r="4"/>
+  <text x="85" y="186" text-anchor="middle">O</text>
+  <text x="85" y="228" text-anchor="middle" font-size="15">(m,q)</text>
+  <text x="122" y="190">A</text>
+ </g>
+ <g stroke="var(--mute)" stroke-width="1.5">
+  <line x1="60" y1="318" x2="110" y2="318"/>
+  <path d="M66 313 60 318 66 323M104 313 110 318 104 323" fill="none"/>
+ </g>
+ <text x="85" y="312" text-anchor="middle" fill="var(--mute)" font-size="15">d</text>
+ <line x1="110" y1="200" x2="860" y2="200" stroke="var(--mute)" stroke-width="1.6" stroke-dasharray="5 5"/>
+ <!-- hollow sphere with two holes -->
+ <g fill="none" stroke="var(--acc)" stroke-width="4">
+  <path d="M553.6 192.3A74 74 0 0 0 406.4 192.3"/>
+  <path d="M553.6 207.7A74 74 0 0 1 406.4 207.7"/>
+ </g>
+ <g fill="var(--pos)" font-size="16" font-weight="700" text-anchor="middle">
+  <text x="480" y="122">+</text><text x="428" y="148">+</text><text x="532" y="148">+</text>
+  <text x="428" y="264">+</text><text x="532" y="264">+</text><text x="480" y="288">+</text>
+ </g>
+ <circle cx="480" cy="200" r="3.5" fill="var(--ink)"/>
+ <text x="480" y="222" text-anchor="middle" fill="var(--ink)">C</text>
+ <line x1="480" y1="200" x2="532" y2="148" stroke="var(--ink)" stroke-width="1.2"/>
+ <text x="512" y="182" fill="var(--ink)" font-size="15">R</text>
+ <text x="394" y="190" text-anchor="end" fill="var(--ink)">B</text>
+ <text x="566" y="190" fill="var(--ink)">B'</text>
+ <circle cx="850" cy="200" r="4" fill="var(--ink)"/>
+ <text x="850" y="186" text-anchor="middle" fill="var(--ink)">F</text>
+</svg>
+<figcaption>השרטוט אינו בקנה מידה.</figcaption>
+</figure>
+
+<div class="data">
+ <div><b>מרחק בין הלוחות</b><span class="m">d = 4 cm</span></div>
+ <div><b>מתח בין הלוחות</b><span class="m">V = 1600 V</span></div>
+ <div><b>רדיוס הכדור החלול</b><span class="m">R = 10 cm</span></div>
+ <div><b>מטען הכדור</b><span class="m">Q = +4 nC</span></div>
+ <div><b>מרחקים על הקו</b><span class="m">AC = CF = 50 cm</span></div>
+ <div><b>קבוע קולון</b><span class="m">k = 9·10<sup>9</sup> N·m²/C²</span></div>
+</div>
+
+<p class="note">הנח כי: השפעת הכדור על השדה שבין הלוחות זניחה, והשפעת הלוחות על הכדור זניחה; הפתחים בכדור אינם משנים את פיזור המטען עליו; מטען החלקיק אינו משנה את פיזור המטען על הכדור.</p>
+
+<h2>א. התאוצה בין הלוחות</h2>
+<p>חלקיק שמסתו <span class="m">m = 2·10<sup>−12</sup> kg</span> ומטענו <span class="m">q = +2·10<sup>−10</sup> C</span> משוחרר ממנוחה בנקודה O, הנמצאת באמצע המרחק שבין הלוחות. עם שחרורו החלקיק נע לאורך הקטע OA ויוצא מבין הלוחות דרך פתח זעיר A בלוח (2).</p>
+<ol>
+ <li><span class="pts">6 נק'</span>מצא את השדה החשמלי E (גודל וכיוון) השורר בין הלוחות, ואת הפרש הפוטנציאלים <span class="m">V<sub>OA</sub></span>. איזה משני הלוחות נמצא בפוטנציאל גבוה יותר?</li>
+ <li><span class="pts">4 נק'</span>הראה כי השפעת כוח הכובד על החלקיק זניחה יחסית לכוח החשמלי הפועל עליו בין הלוחות.</li>
+ <li><span class="pts">5 נק'</span>חשב את המהירות <span class="m">v<sub>A</sub></span> שבה החלקיק מגיע לפתח A.</li>
+</ol>
+
+<h2>ב. המעבר דרך הכדור המוליך</h2>
+<p>לאחר שחלף דרך הפתח A, החלקיק ממשיך לנוע לאורך הקו, נכנס לכדור החלול דרך הפתח B, עובר בתוכו, יוצא דרך הפתח B' וממשיך עד הנקודה F.</p>
+<ol>
+ <li><span class="pts">4 נק'</span>מצא את הפוטנציאל של הכדור (ביחס לאינסוף) ואת הפוטנציאל בנקודה A.</li>
+ <li><span class="pts">6 נק'</span>מצא את הפרש הפוטנציאלים <span class="m">V<sub>AB</sub></span> ואת המהירות <span class="m">v<sub>B</sub></span> שבה החלקיק נכנס לכדור.</li>
+ <li><span class="pts">5 נק'</span>תאר את תנועת החלקיק בתוך הכדור (בין B ל-B') ונמק. חשב את משך הזמן שהחלקיק נמצא בתוך הכדור.</li>
+ <li><span class="pts">4 נק'</span>מהי מהירות החלקיק בנקודה F? נמק.</li>
+ <li><span class="pts">4 נק'</span>סרטט גרף איכותי של גודל מהירות החלקיק כפונקציה של מקומו, מ-A עד F.</li>
+</ol>
+
+<h2>ג. השוואת זמנים</h2>
+<p><span class="pts">5 נק'</span>נסמן ב-<span class="m">t<sub>1</sub></span> את זמן התנועה מ-A עד B, וב-<span class="m">t<sub>2</sub></span> את זמן התנועה מ-B' עד F. איזה מבין ההיגדים הבאים נכון? נמק.</p>
+<div class="choices">
+ <span>(a) <span class="m">t<sub>1</sub> &gt; t<sub>2</sub></span></span>
+ <span>(b) <span class="m">t<sub>1</sub> &lt; t<sub>2</sub></span></span>
+ <span>(c) <span class="m">t<sub>1</sub> = t<sub>2</sub></span></span>
+</div>
+
+<h2>ד. מטען שעוצר את החלקיק</h2>
+<p><span class="pts">6 נק'</span>חוזרים על הניסוי באותו אופן (אותם לוחות ואותו חלקיק), אך משנים את המטען Q של הכדור. מהו המטען המינימלי Q שעבורו החלקיק <b>לא ייכנס</b> לכדור החלול?</p>
+
+<details>
+<summary>פתרון מלא (לפתוח אחרי שפתרת)</summary>
+
+<h3>א1</h3>
+<p><span class="m">E = V/d = 1600 / 0.04 = 4·10<sup>4</sup> V/m</span>, בכיוון מלוח (1) ללוח (2): החלקיק החיובי מואץ לכיוון לוח (2), ולכן לוח (1) בפוטנציאל הגבוה.</p>
+<p><span class="m">V<sub>OA</sub> = E·(d/2) = 4·10<sup>4</sup> · 0.02 = <b class="ans">800 V</b></span></p>
+
+<h3>א2</h3>
+<p><span class="m">F<sub>E</sub> = qE = 8·10<sup>−6</sup> N</span>, <span class="m">mg = 2·10<sup>−11</sup> N</span>, ולכן <span class="m">mg/F<sub>E</sub> = 2.5·10<sup>−6</sup></span>: כוח הכובד קטן פי <span class="m">4·10<sup>5</sup></span> בערך מהכוח החשמלי.</p>
+
+<h3>א3</h3>
+<p><span class="m">qV<sub>OA</sub> = ½mv<sub>A</sub>²</span> ⇐ <span class="m">v<sub>A</sub> = √(2·2·10<sup>−10</sup>·800 / 2·10<sup>−12</sup>) = <b class="ans">400 m/s</b></span></p>
+
+<h3>ב1</h3>
+<p>המטען על כדור מוליך נמצא על פניו, ומחוץ לכדור הוא מתנהג כמטען נקודתי במרכזו.</p>
+<p><span class="m">φ<sub>כדור</sub> = kQ/R = 9·10<sup>9</sup>·4·10<sup>−9</sup> / 0.1 = <b class="ans">360 V</b></span></p>
+<p><span class="m">φ<sub>A</sub> = kQ/AC = 36/0.5 = <b class="ans">72 V</b></span></p>
+
+<h3>ב2</h3>
+<p>הפתח B נמצא על פני הכדור, ולכן <span class="m">φ<sub>B</sub> = 360 V</span>.</p>
+<p><span class="m">V<sub>AB</sub> = φ<sub>A</sub> − φ<sub>B</sub> = <b class="ans">−288 V</b></span></p>
+<p><span class="m">½mv<sub>B</sub>² = ½mv<sub>A</sub>² + qV<sub>AB</sub> = 1.6·10<sup>−7</sup> − 5.76·10<sup>−8</sup> = 1.024·10<sup>−7</sup> J</span> ⇐ <span class="ans m">v<sub>B</sub> = 320 m/s</span></p>
+
+<h3>ב3</h3>
+<p>בתוך מוליך חלול (בחלל שאין בו מטען) השדה החשמלי אפס, וכל נקודות החלל באותו פוטנציאל (360 V). כוח הכובד זניח, ולכן הכוח השקול אפס והחלקיק נע <b>בתנועה קצובה</b> במהירות 320 m/s.</p>
+<p><span class="m">t = 2R/v<sub>B</sub> = 0.2/320 = <b class="ans">6.25·10<sup>−4</sup> s</b></span></p>
+
+<h3>ב4</h3>
+<p><span class="m">φ<sub>F</sub> = kQ/CF = 72 V = φ<sub>A</sub></span>, ולכן העבודה החשמלית מ-A עד F היא אפס: <span class="ans m">v<sub>F</sub> = v<sub>A</sub> = 400 m/s</span>.</p>
+
+<h3>ב5</h3>
+<p>מ-A עד B המהירות יורדת מ-400 ל-320 m/s, והירידה תלולה יותר ככל שמתקרבים ל-B (השדה <span class="m">kQ/r²</span> גדל). בין B ל-B' קו אופקי ב-320 m/s. מ-B' עד F המהירות עולה בחזרה ל-400 m/s, בתמונת ראי של הקטע הראשון ביחס לנקודה C.</p>
+
+<h3>ג</h3>
+<p><span class="ans">היגד (c)</span>: הפוטנציאל תלוי רק במרחק מ-C, ולכן בכל שתי נקודות סימטריות ביחס ל-C המהירות שווה. הקטעים AB ו-B'F שווים באורכם ונעברים באותו פרופיל מהירות, ולכן <span class="m">t<sub>1</sub> = t<sub>2</sub></span>.</p>
+
+<h3>ד</h3>
+<p>הפוטנציאל המרבי לאורך המסלול שמחוץ לכדור הוא על פני הכדור. כדי שהחלקיק ייעצר לכל המאוחר ב-B:</p>
+<p><span class="m">q·kQ(1/R − 1/AC) ≥ ½mv<sub>A</sub>²</span> ⇐ <span class="m">kQ·(10 − 2) ≥ 1.6·10<sup>−7</sup>/2·10<sup>−10</sup> = 800</span> ⇐ <span class="m">Q ≥ 1.11·10<sup>−8</sup> C</span></p>
+<p><span class="ans m">Q<sub>min</sub> ≈ 1.11·10<sup>−8</sup> C ≈ 11.1 nC</span></p>
+</details>
+
+</main>
+</body>
+</html>

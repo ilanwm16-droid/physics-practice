@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Разбор: частица и проводящий шар</title>
+<meta name="claude:search" content="A step-by-step study guide in Russian for an electrostatics exam question written in Hebrew: a charged particle accelerated between parallel plates flies through a hollow conducting sphere. Each sub-question has where to look in the formula sheet, an answer box with instant checking, a hint, a worked solution and the usual trap. Ends with a trainer that generates new numbers and a short solving algorithm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0e1a);--ink:light-dark(#14161c,#e8eaf2);--mute:light-dark(#5b6070,#9aa0b4);--acc:light-dark(#1240e0,#7d9bff);--zone:light-dark(#eef2ff,#141a33);--line:light-dark(#d5dbef,#2a3257);--ok:light-dark(#0a8f50,#4fd38f);--bad:light-dark(#c62828,#ff7b7b);--warn:light-dark(#fff5d6,#2b2612);--warnink:light-dark(#7a5a00,#f0c85a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
+html{scroll-padding-top:110px}
+header{background:var(--acc);color:#fff;padding:22px 16px}
+header div,main,.bar>div{max-width:900px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:800}
+header p{margin:0;opacity:.92}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);padding:8px 16px}
+.prog{display:flex;align-items:center;gap:10px;font-size:15px}
+.track{flex:1;height:10px;background:var(--zone);border-radius:5px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.scroll{display:flex;gap:6px;overflow-x:auto;padding-top:6px}
+.scroll a{flex:none;font-size:14px;text-decoration:none;color:var(--acc);background:var(--zone);border-radius:14px;padding:3px 10px}
+.scroll a.done{background:var(--ok);color:#fff}
+main{padding:20px 16px 60px}
+h2{font-size:24px;margin:40px 0 8px;color:var(--acc)}
+.f{font-family:"Times New Roman",serif;font-style:italic;white-space:nowrap;font-size:18px}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:14px 0}
+.plan div{background:var(--zone);border-radius:10px;padding:10px 12px}
+.plan b{display:block;color:var(--acc)}
+.rules{border:2px solid var(--acc);border-radius:12px;padding:6px 18px;margin:14px 0}
+.rules li{margin:8px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:4px 18px 14px;margin:18px 0}
+.card.done{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.card h3{margin:12px 0 4px;font-size:20px}
+.look{background:var(--zone);border-radius:8px;padding:6px 12px;font-size:15px;margin:8px 0}
+.look b{color:var(--acc)}
+bdi.he{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:0 6px}
+.try{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:10px 0}
+.try label{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+input[type=text]{font:16px Heebo,Arial,sans-serif;width:150px;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+input[type=text].ok{border-color:var(--ok)}input[type=text].bad{border-color:var(--bad)}
+input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.radio{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0}
+.radio label{display:flex;align-items:center;gap:6px;min-height:44px}
+.radio input{width:20px;height:20px}
+button{font:600 16px Heebo,Arial,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:var(--zone);color:var(--acc)}
+.fb{font-size:15px;font-weight:600;min-height:1.4em}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+details{margin:6px 0}
+summary{cursor:pointer;font-weight:600;color:var(--acc);min-height:36px;padding:6px 0}
+.sol{padding:2px 0 4px 14px;border-left:3px solid var(--line)}
+.sol ol{padding-left:22px;margin:6px 0}
+.trap{background:var(--warn);color:var(--warnink);border-radius:8px;padding:8px 12px;font-size:15px;margin-top:8px}
+.trap b{color:inherit}
+svg.g{width:100%;max-width:620px;height:auto;display:block;margin:8px 0;background:var(--zone);border-radius:8px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:8px 0}
+.grid2 div{background:var(--zone);border-radius:8px;padding:6px 10px;font-size:15px}
+.algo{counter-reset:s;list-style:none;padding:0}
+.algo li{counter-increment:s;position:relative;padding:10px 12px 10px 52px;background:var(--zone);border-radius:10px;margin:8px 0}
+.algo li::before{content:counter(s);position:absolute;left:12px;top:9px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;text-align:center;line-height:28px}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}}
+</style>
+</head>
+<body>
+<a href="./" dir="ltr" style="display:block;padding:10px 16px;font:600 15px Heebo,Arial,sans-serif;color:#fff;background:#0b2a9e;text-decoration:none">← На главную</a>
+<header><div>
+<h1>Разбор итоговой задачи: учимся решать</h1>
+<p>Частица между пластинами и полый проводящий шар · пункты א–ו</p>
+</div></header>
+
+<div class="bar"><div>
+ <div class="prog"><span id="pt">Готово 0 из 14</span><div class="track"><i id="pb"></i></div></div>
+ <nav class="scroll" id="nav"></nav>
+</div></div>
+
+<main>
+
+<h2 id="plan">Как учиться по этой странице</h2>
+<div class="plan">
+ <div><b>1. Три правила</b>Прочитай блок ниже. Это вся физика задачи, 3 минуты.</div>
+ <div><b>2. Пункт за пунктом</b>Сначала «Куда смотреть», потом своя попытка. Застрял — подсказка. Только потом решение.</div>
+ <div><b>3. Ловушки</b>Жёлтый блок в каждом пункте. На них теряют баллы чаще всего.</div>
+ <div><b>4. Тренажёр</b>В конце: новые числа, та же задача. Реши 2–3 варианта без подсказок.</div>
+</div>
+<p>Ответы вводи в единицах СИ. Можно писать <span class="f">4e4</span>, <span class="f">4*10^4</span> или <span class="f">40000</span>. Проверка прощает округление до 2%.</p>
+
+<div class="rules">
+<h3>Три правила, на которых держится вся задача</h3>
+<ol>
+ <li><b>Энергия.</b> Работа поля <span class="f">W = qV<sub>AB</sub></span> идёт в кинетическую энергию: <span class="f">qV<sub>AB</sub> = ½mv<sub>B</sub>² − ½mv<sub>A</sub>²</span>. Это главная связка, она работает и между пластинами, и около шара.</li>
+ <li><b>Шар снаружи = точечный заряд в центре.</b> <span class="f">φ = kQ/r</span>, <span class="f">E = kQ/r²</span>, где r — расстояние <b>до центра</b>. На поверхности r = R.</li>
+ <li><b>Внутри проводника поля нет.</b> E = 0, потенциал везде равен kQ/R, сила не действует, скорость не меняется. Этого нет в נוסחאון.</li>
+</ol>
+</div>
+
+<div class="grid2">
+ <div>d = 4 cm = 0.04 m</div><div>V = 1600 V</div><div>m = 2·10⁻¹² kg</div><div>q = +2·10⁻¹⁰ C</div>
+ <div>R = 10 cm = 0.1 m</div><div>AC = CF = 0.5 m</div><div>CP = 0.25 m</div><div>k = 9·10⁹, g = 10</div>
+</div>
+
+<!-- ===================== א ===================== -->
+<h2 id="part-a">Часть א — пластины</h2>
+
+<section class="card" id="a1" data-name="א1">
+<h3>א1. Поле E, его направление и V<sub>OA</sub></h3>
+<div class="look"><b>Куда смотреть:</b> נוסחאון стр. 4, <bdi dir="rtl" class="he">גודל השדה החשמלי בין לוחות קבל</bdi> <span class="f">E = V/d</span> и <bdi dir="rtl" class="he">הקשר בין שדה חשמלי אחיד…</bdi> <span class="f">E = −ΔV/Δx</span>.</div>
+<div class="try">
+ <label>E = <input type="text" id="a1e" data-ans="4e4" inputmode="decimal"> V/m</label>
+ <label>V<sub>OA</sub> = <input type="text" id="a1v" data-ans="800" inputmode="decimal"> V</label>
+</div>
+<div class="radio" data-q="dir">Поле направлено:
+ <label><input type="radio" name="a1d" id="a1d1" data-right="1"> от (1) к (2)</label>
+ <label><input type="radio" name="a1d" id="a1d2"> от (2) к (1)</label>
+</div>
+<button class="chk">Проверить</button> <span class="fb"></span>
+<details><summary>Подсказка</summary><div class="sol">Сначала переведи d в метры. Частица положительная и вылетает через пластину (2): куда её толкает поле? O стоит посередине, значит до A половина расстояния.</div></details>
+<details><summary>Решение</summary><div class="sol"><ol>
+ <li><span class="f">E = V/d = 1600 / 0.04 = 4·10⁴ V/m</span>.</li>
+ <li>Частица из покоя полетела к пластине (2), значит сила направлена от (1) к (2). Заряд положительный, у него сила совпадает с полем: <b>поле от (1) к (2)</b>, у пластины (1) потенциал выше.</li>
+ <li>От O до A половина d: <span class="f">x = 0.02 m</span>. <span class="f">V<sub>OA</sub> = E·x = 4·10⁴ · 0.02 = 800 V</span>. Знак плюс: O «выше», чем A.</li>
+</ol></div></details>
+<div class="trap"><b>Ловушка:</b> подставить d = 4 вместо 0.04 (ответ в 100 раз меньше) и взять для V<sub>OA</sub> всё напряжение 1600 V, хотя O стоит посередине.</div>
+</section>
+
+<section class="card" id="a2" data-name="א2">
+<h3>א2. Показать, что силой тяжести можно пренебречь</h3>
+<div class="look"><b>Куда смотреть:</b> стр. 2 <bdi dir="rtl" class="he">כוח הכבידה</bdi> <span class="f">F = mg</span>; стр. 3 <bdi dir="rtl" class="he">שדה חשמלי</bdi> <span class="f">E = F/q</span> → <span class="f">F = qE</span>.</div>
+<div class="try">
+ <label>mg = <input type="text" id="a2g" data-ans="2e-11" inputmode="decimal"> N</label>
+ <label>qE = <input type="text" id="a2e" data-ans="8e-6" inputmode="decimal"> N</label>
+ <label>mg / qE = <input type="text" id="a2r" data-ans="2.5e-6" inputmode="decimal"></label>
+</div>
+<button class="chk">Проверить</button> <span class="fb"></span>
+<details><summary>Подсказка</summary><div class="sol">Посчитай обе силы числом и раздели меньшую на большую. Слово «маленькая» без чисел баллов не даёт.</div></details>
+<details><summary>Решение</summary><div class="sol"><ol>
+ <li><span class="f">mg = 2·10⁻¹² · 10 = 2·10⁻¹¹ N</span>.</li>
+ <li><span class="f">qE = 2·10⁻¹⁰ · 4·10⁴ = 8·10⁻⁶ N</span>.</li>
+ <li><span class="f">mg/qE = 2.5·10⁻⁶</span>: сила тяжести примерно в 400 000 раз меньше, ею пренебрегаем.</li>
+</ol></div></details>
+<div class="trap"><b>Ловушка:</b> на экзамене написать вывод без сравнения. Нужны оба числа и отношение.</div>
+</section>
+
+<section class="card" id="a3" data-name="א3">
+<h3>א3. Скорость v<sub>A</sub></h3>
+<div class="look"><b>Куда смотреть:</b> стр. 4 <bdi dir="rtl" class="he">עבודת הכוח החשמלי</bdi> <span class="f">W = qV<sub>AB</sub></span>; стр. 2 <bdi dir="rtl" class="he">משפט עבודה-אנרגייה</bdi> <span class="f">W = ΔE<sub>k</sub></span> и <span class="f">E<sub>k</sub> = ½mv²</span>.</div>
+<div class="try">
+ <label>W<sub>OA</sub> = <input type="text" id="a3w" data-ans="1.6e-7" inputmode="decimal"> J</label>
+ <label>v<sub>A</sub> = <input type="text" id="a3v" data-ans="400" inputmode="decimal"> m/s</label>
+</div>
+<button class="chk">Проверить</button> <span class="fb"></span>
+<details><summary>Подсказка</summary><div class="sol">Частица стартует из покоя, начальная кинетическая энергия 0. Вся работа поля превращается в ½mv².</div></details>
+<details><summary>Решение</summary><div class="sol"><ol>
+ <li><span class="f">W = qV<sub>OA</sub> = 2·10⁻¹⁰ · 800 = 1.6·10⁻⁷ J</span>.</li>
+ <li><span class="f">½mv<sub>A</sub>² = W</span> → <span class="f">v<sub>A</sub> = √(2W/m) = √(2·1.6·10⁻⁷ / 2·10⁻¹²) = √(1.6·10⁵) = 400 m/s</span>.</li>
+</ol></div></details>
+<div class="trap"><b>Ловушка:</b> забыть корень (получится 160 000) или поделить на m без двойки.</div>
+</section>
+
+<!-- ===================== ב ===================== -->
+<h2 id="part-b">Часть ב — шар: найти заряд</h2>
+
+<section class="card" id="b1" data-name="ב1" data-self="1">
+<h3>ב1. Почему внутри шара скорость постоянна</h3>
+<div class="look"><b>Куда смотреть:</b> в נוסחאון этого нет, это теория. Правило 3 сверху.</div>
+<p>Сформулируй ответ сам в 2–3 предложениях, потом сравни с решением.</p>
+<details><summary>Решение</summary><div class="sol">Весь заряд проводника находится на его внешней поверхности, а поле внутри полого проводника равно нулю. Значит, на частицу внутри не действует электрическая сила, а силой тяжести пренебрегаем (א2). Равнодействующая равна нулю, и по первому закону Ньютона частица движется равномерно и прямолинейно (תנועה קצובה).</div></details>
+<button class="ghost self">Сравнил, понял</button> <span class="fb"></span>
+<div class="trap"><b>Ловушка:</b> писать «поле в центре максимальное» или путать: внутри ноль именно <b>поле</b>, а потенциал внутри не ноль (он равен kQ/R).</div>
+</section>
+
+<section class="card" id="b2" data-name="ב2">
+<h3>ב2. Разность потенциалов V<sub>AB</sub></h3>
+<div class="look"><b>Куда смотреть:</b> та же связка, что в א3: стр. 4 <span class="f">W = qV<sub>AB</sub></span> и стр. 2 <span class="f">W = ΔE<sub>k</sub></span>. Здесь известны обе скорости, ищем V.</div>
+<div class="try">
+ <label>W<sub>AB</sub> = <input type="text" id="b2w" data-ans="-5.76e-8" inputmode="decimal"> J</label>
+ <label>V<sub>AB</sub> = <input type="text" id="b2v" data-ans="-288" inputmode="decimal"> V</label>
+</div>
+<button class="chk">Проверить</button> <span class="fb"></span>
+<details><summary>Подсказка</summary><div class="sol">В B частица уже имеет скорость 320 m/s (на входе в шар она та же, что внутри). ΔE<sub>k</sub> = конечная − начальная. Частица тормозит, значит работа отрицательная.</div></details>
+<details><summary>Решение</summary><div class="sol"><ol>
+ <li><span class="f">W<sub>AB</sub> = ½m(v<sub>B</sub>² − v<sub>A</sub>²) = ½ · 2·10⁻¹² · (320² − 400²) = 10⁻¹² · (−57 600) = −5.76·10⁻⁸ J</span>.</li>
+ <li><span class="f">V<sub>AB</sub> = W/q = −5.76·10⁻⁸ / 2·10⁻¹⁰ = −288 V</span>.</li>
+ <li>Минус значит: в B потенциал выше, чем в A, частица «поднималась в гору».</li>
+</ol></div></details>
+<div class="trap"><b>Ловушка:</b> посчитать v<sub>A</sub>² − v<sub>B</sub>² и потерять знак. Порядок всегда «конец минус начало».</div>
+</section>
+
+<section class="card" id="b3" data-name="ב3">
+<h3>ב3. Знак и величина заряда Q</h3>
+<div class="look"><b>Куда смотреть:</b> стр. 3 <bdi dir="rtl" class="he">פוטנציאל חשמלי סביב מטען נקודתי</bdi> <span class="f">V = kq/r</span> и <bdi dir="rtl" class="he">מתח חשמלי</bdi> <span class="f">V<sub>AB</sub> = V<sub>A</sub> − V<sub>B</sub></span>; стр. 6 константа k.</div>
+<div class="try">
+ <label>Q = <input type="text" id="b3q" data-ans="4e-9" inputmode="decimal"> C</label>
+</div>
+<button class="chk">Проверить</button> <span class="fb"></span>
+<details><summary>Подсказка</summary><div class="sol">Запиши V<sub>A</sub> и V<sub>B</sub> через Q: от A до центра 0.5 m, от B до центра R = 0.1 m. Подставь в V<sub>A</sub> − V<sub>B</sub> = −288 и найди Q.</div></details>
+<details><summary>Решение</summary><div class="sol"><ol>
+ <li><span class="f">V<sub>A</sub> = kQ/AC = kQ/0.5</span>, <span class="f">V<sub>B</sub> = kQ/R = kQ/0.1</span>.</li>
+ <li><span class="f">V<sub>A</sub> − V<sub>B</sub> = kQ(2 − 10) = −8kQ = −288</span> → <span class="f">kQ = 36</span>.</li>
+ <li><span class="f">Q = 36 / 9·10⁹ = 4·10⁻⁹ C</span>.</li>
+ <li>Знак: положительная частица тормозит при подлёте, значит шар её отталкивает, заряды одного знака: <b>Q &gt; 0</b>. Это видно и из формулы: kQ = +36.</li>
+</ol></div></details>
+<div class="trap"><b>Ловушка:</b> взять расстояние от A до B (0.4 m) или до поверхности. В формулу всегда идёт расстояние <b>до центра</b>.</div>
+</section>
+
+<section class="card" id="b4" data-name="ב4">
+<h3>ב4. Время внутри шара</h3>
+<div class="look"><b>Куда смотреть:</b> стр. 2 <bdi dir="rtl" class="he">מהירות ממוצעת</bdi> <span class="f">v = Δx/Δt</span>. Скорость постоянна (ב1), поэтому формула точная.</div>
+<div class="try"><label>t = <input type="text" id="b4t" data-ans="6.25e-4" inputmode="decimal"> s</label></div>
+<button class="chk">Проверить</button> <span class="fb"></span>
+<details><summary>Подсказка</summary><div class="sol">B и B′ лежат друг напротив друга. Какой путь между ними?</div></details>
+<details><summary>Решение</summary><div class="sol">Путь от B до B′ — диаметр: <span class="f">2R = 0.2 m</span>. <span class="f">t = 0.2 / 320 = 6.25·10⁻⁴ s</span>.</div></details>
+<div class="trap"><b>Ловушка:</b> взять R вместо 2R.</div>
+</section>
+
+<section class="card" id="b5" data-name="ב5">
+<h3>ב5. Скорость в точке F</h3>
+<div class="look"><b>Куда смотреть:</b> стр. 3 <span class="f">V = kq/r</span>. Сравни расстояния CA и CF.</div>
+<div class="try"><label>v<sub>F</sub> = <input type="text" id="b5v" data-ans="400" inputmode="decimal"> m/s</label></div>
+<button class="chk">Проверить</button> <span class="fb"></span>
+<details><summary>Решение</summary><div class="sol">CF = CA = 0.5 m, значит <span class="f">V<sub>F</sub> = V<sub>A</sub></span>. Работа поля от A до F: <span class="f">q(V<sub>A</sub> − V<sub>F</sub>) = 0</span>, кинетическая энергия та же: <span class="f">v<sub>F</sub> = v<sub>A</sub> = 400 m/s</span>.</div></details>
+<div class="trap"><b>Ловушка:</b> считать, что частица «потеряла» скорость навсегда. Поле шара возвращает энергию на выходе.</div>
+</section>
+
+<!-- ===================== ג ===================== -->
+<h2 id="part-c">Часть ג — графики</h2>
+
+<section class="card" id="c1" data-name="ג1">
+<h3>ג1. Потенциал φ(x) от A до F</h3>
+<div class="look"><b>Куда смотреть:</b> стр. 3 <span class="f">V = kq/r</span> + правило 3 (внутри потенциал постоянный).</div>
+<div class="try">
+ <label>φ<sub>A</sub> = <input type="text" id="c1a" data-ans="72" inputmode="decimal"> V</label>
+ <label>φ<sub>B</sub> = <input type="text" id="c1b" data-ans="360" inputmode="decimal"> V</label>
+ <label>φ<sub>C</sub> = <input type="text" id="c1c" data-ans="360" inputmode="decimal"> V</label>
+</div>
+<button class="chk">Проверить</button> <span class="fb"></span>
+<details><summary>Решение и правильный график</summary><div class="sol">
+ <p><span class="f">φ<sub>A</sub> = 36/0.5 = 72 V</span>, <span class="f">φ<sub>B</sub> = 36/0.1 = 360 V</span>, внутри везде 360 V, <span class="f">φ<sub>F</sub> = 72 V</span>.</p>
+ <svg class="g" id="gphi" viewBox="0 0 620 260" role="img" aria-label="График потенциала: растёт от 72 В в A до 360 В в B, ровный внутри шара, симметрично падает к F"></svg>
+ <p>Форма: от A кривая растёт всё круче (1/r), внутри ровная полка, справа зеркально.</p>
+</div></details>
+<div class="trap"><b>Ловушка:</b> рисовать φ = 0 внутри шара. Нулю равно поле, а потенциал внутри максимальный и постоянный.</div>
+</section>
+
+<section class="card" id="c2" data-name="ג2">
+<h3>ג2. Поле E: значения и график</h3>
+<div class="look"><b>Куда смотреть:</b> стр. 3 <bdi dir="rtl" class="he">גודל שדה חשמלי סביב מטען נקודתי</bdi> <span class="f">E = kq/r²</span>.</div>
+<div class="try">
+ <label>E<sub>A</sub> = <input type="text" id="c2a" data-ans="144" inputmode="decimal"> V/m</label>
+ <label>E у B снаружи = <input type="text" id="c2b" data-ans="3600" inputmode="decimal"> V/m</label>
+ <label>E<sub>C</sub> = <input type="text" id="c2c" data-ans="0" inputmode="decimal"> V/m</label>
+</div>
+<button class="chk">Проверить</button> <span class="fb"></span>
+<details><summary>Решение и правильный график</summary><div class="sol">
+ <p><span class="f">E<sub>A</sub> = 36/0.5² = 144 V/m</span>, <span class="f">E<sub>B</sub> = 36/0.1² = 3600 V/m</span>, внутри 0.</p>
+ <svg class="g" id="gE" viewBox="0 0 620 260" role="img" aria-label="График величины поля: растёт к B до 3600 В/м, внутри шара ноль, скачок на B′ и спад к F"></svg>
+ <p>На поверхности поле скачком падает до нуля. Направление: слева от шара поле смотрит влево (от центра), справа — вправо.</p>
+</div></details>
+<div class="trap"><b>Ловушка:</b> сгладить скачок на B и B′. Поле обрывается резко, а потенциал непрерывный.</div>
+</section>
+
+<!-- ===================== ד ===================== -->
+<h2 id="part-d">Часть ד — время от A до B</h2>
+
+<section class="card" id="d1" data-name="ד">
+<h3>ד. Какой вариант верный?</h3>
+<div class="look"><b>Куда смотреть:</b> стр. 2 <span class="f">v = Δx/Δt</span>, но только как оценка: скорость тут меняется.</div>
+<div class="radio">
+ <label><input type="radio" name="d1r" id="d1a"> (a) t = 1.0·10⁻³ s</label>
+ <label><input type="radio" name="d1r" id="d1b"> (b) t &lt; 1.0·10⁻³ s</label>
+ <label><input type="radio" name="d1r" id="d1c" data-right="1"> (c) между 1.0·10⁻³ и 1.25·10⁻³ s</label>
+ <label><input type="radio" name="d1r" id="d1d"> (d) t &gt; 1.25·10⁻³ s</label>
+</div>
+<button class="chk">Проверить</button> <span class="fb"></span>
+<details><summary>Подсказка</summary><div class="sol">AB = 0.5 − 0.1 = 0.4 m. Посчитай время, если бы частица всё время летела 400 m/s, и если бы 320 m/s.</div></details>
+<details><summary>Решение</summary><div class="sol">Скорость на AB плавно падает от 400 до 320 m/s. Если бы всё время было 400: <span class="f">0.4/400 = 1.0·10⁻³ s</span>. Если бы 320: <span class="f">0.4/320 = 1.25·10⁻³ s</span>. Реальная скорость между ними, значит и время между: <b>(c)</b>.</div></details>
+<div class="trap"><b>Ловушка:</b> брать среднее (400+320)/2. Это верно только для равноускоренного движения, а здесь сила меняется с расстоянием.</div>
+</section>
+
+<!-- ===================== ה ===================== -->
+<h2 id="part-e">Часть ה — частица останавливается</h2>
+
+<section class="card" id="e1" data-name="ה1">
+<h3>ה1. Новый заряд Q′</h3>
+<div class="look"><b>Куда смотреть:</b> стр. 3 <span class="f">V = kq/r</span> + связка энергии (стр. 4 и 2). В P скорость 0.</div>
+<div class="try"><label>Q′ = <input type="text" id="e1q" data-ans="4.444e-8" inputmode="decimal"> C</label></div>
+<button class="chk">Проверить</button> <span class="fb"></span>
+<details><summary>Подсказка</summary><div class="sol">Вся кинетическая энергия в A (1.6·10⁻⁷ J) уходит на подъём по потенциалу от A до P. CP = 0.25 m, CA = 0.5 m.</div></details>
+<details><summary>Решение</summary><div class="sol"><ol>
+ <li><span class="f">½mv<sub>A</sub>² = q(V<sub>P</sub> − V<sub>A</sub>) = q·kQ′(1/0.25 − 1/0.5) = q·kQ′·2</span>.</li>
+ <li><span class="f">kQ′ = 1.6·10⁻⁷ / (2·10⁻¹⁰ · 2) = 400</span>.</li>
+ <li><span class="f">Q′ = 400 / 9·10⁹ ≈ 4.44·10⁻⁸ C</span>.</li>
+</ol></div></details>
+<div class="trap"><b>Ловушка:</b> подставить AP (0.25 m от A) вместо CP. Здесь они случайно равны, на экзамене так не будет.</div>
+</section>
+
+<section class="card" id="e2" data-name="ה2">
+<h3>ה2. Что происходит после остановки</h3>
+<div class="look"><b>Куда смотреть:</b> только закон сохранения энергии, новых формул нет.</div>
+<div class="try"><label>Скорость при возврате в A = <input type="text" id="e2v" data-ans="400" inputmode="decimal"> m/s</label></div>
+<div class="radio">Где остановится между пластинами?
+ <label><input type="radio" name="e2r" id="e2a"> у пластины (1)</label>
+ <label><input type="radio" name="e2r" id="e2b" data-right="1"> в точке O</label>
+ <label><input type="radio" name="e2r" id="e2c"> вылетит наружу</label>
+</div>
+<button class="chk">Проверить</button> <span class="fb"></span>
+<details><summary>Решение</summary><div class="sol"><ol>
+ <li>Шар отталкивает частицу, она летит обратно к A. Потенциал в A тот же, значит в A скорость снова <span class="f">400 m/s</span>.</li>
+ <li>Между пластинами поле толкает её к (2), а она летит к (1): тормозит. Чтобы остановиться, нужно потратить <span class="f">qV<sub>OA</sub> = 1.6·10⁻⁷ J</span> — ровно её энергию. Значит, остановится в <b>O</b>.</li>
+ <li>Из O всё повторяется: частица ходит туда-обратно между O и P, <b>движение периодическое</b> (без трения и без потерь).</li>
+</ol></div></details>
+<div class="trap"><b>Ловушка:</b> сказать «вылетит через пластину (1)». Энергии хватает ровно до O, не дальше.</div>
+</section>
+
+<!-- ===================== ו ===================== -->
+<h2 id="part-f">Часть ו — шар заряжен отрицательно</h2>
+
+<section class="card" id="f1" data-name="ו">
+<h3>ו. Q = −4 nC: скорость внутри, время, v<sub>F</sub></h3>
+<div class="look"><b>Куда смотреть:</b> то же, что в ב2–ב5. Меняется только знак потенциалов.</div>
+<div class="try">
+ <label>v внутри = <input type="text" id="f1v" data-ans="466.5" inputmode="decimal"> m/s</label>
+ <label>t внутри = <input type="text" id="f1t" data-ans="4.287e-4" inputmode="decimal"> s</label>
+ <label>v<sub>F</sub> = <input type="text" id="f1f" data-ans="400" inputmode="decimal"> m/s</label>
+</div>
+<button class="chk">Проверить</button> <span class="fb"></span>
+<details><summary>Подсказка</summary><div class="sol">Теперь V<sub>A</sub> = −72 V, V<sub>B</sub> = −360 V. Посчитай V<sub>AB</sub> и подставь в связку энергии. Частица притягивается — ускоряется.</div></details>
+<details><summary>Решение</summary><div class="sol"><ol>
+ <li><span class="f">V<sub>AB</sub> = −72 − (−360) = +288 V</span>, <span class="f">W = qV<sub>AB</sub> = +5.76·10⁻⁸ J</span>.</li>
+ <li><span class="f">½mv² = 1.6·10⁻⁷ + 5.76·10⁻⁸ = 2.176·10⁻⁷ J</span> → <span class="f">v = √(2.176·10⁵) ≈ 466 m/s</span>.</li>
+ <li><span class="f">t = 0.2 / 466.5 ≈ 4.29·10⁻⁴ s</span> — меньше, чем в ב4, потому что быстрее.</li>
+ <li>По симметрии <span class="f">v<sub>F</sub> = 400 m/s</span>, как и раньше.</li>
+</ol></div></details>
+<div class="trap"><b>Ловушка:</b> оставить знак как в ב и получить торможение. Сначала спроси себя: шар притягивает или отталкивает?</div>
+</section>
+
+<!-- ===================== тренажёр ===================== -->
+<h2 id="trainer">Тренажёр: та же задача, новые числа</h2>
+<p>Реши без подсказок. Если всё зелёное с первой попытки два раза подряд — ты готов к этому типу задачи.</p>
+<div class="grid2" id="trData"></div>
+<div class="try">
+ <label>E = <input type="text" id="tr1" inputmode="decimal"> V/m</label>
+ <label>V<sub>OA</sub> = <input type="text" id="tr2" inputmode="decimal"> V</label>
+ <label>v<sub>A</sub> = <input type="text" id="tr3" inputmode="decimal"> m/s</label>
+ <label>φ шара = <input type="text" id="tr4" inputmode="decimal"> V</label>
+ <label>v внутри = <input type="text" id="tr5" inputmode="decimal"> m/s</label>
+ <label>t внутри = <input type="text" id="tr6" inputmode="decimal"> s</label>
+</div>
+<button id="trChk">Проверить</button> <button class="ghost" id="trShow">Показать ответы</button> <button class="ghost" id="trNew">Новые числа</button>
+<p class="fb" id="trFb"></p>
+<p id="trAns" hidden></p>
+
+<!-- ===================== алгоритм ===================== -->
+<h2 id="algo">Алгоритм на любую такую задачу</h2>
+<ol class="algo">
+ <li>Нарисуй линию движения, отметь все точки и <b>расстояния до центра шара</b>.</li>
+ <li>Всё в СИ: см → м, nC → 10⁻⁹ C.</li>
+ <li>Между пластинами: <span class="f">E = V/d</span>, <span class="f">V = E·x</span>. Поле однородное, можно и кинематику (a = qE/m).</li>
+ <li>Около шара только энергия: <span class="f">q(V<sub>нач</sub> − V<sub>кон</sub>) = ½mv<sub>кон</sub>² − ½mv<sub>нач</sub>²</span>, где <span class="f">V = kQ/r</span>.</li>
+ <li>Внутри проводника E = 0, V = kQ/R, скорость постоянна, <span class="f">t = путь/v</span>.</li>
+ <li>Точки на одинаковом расстоянии от центра → одинаковый потенциал → одинаковая скорость.</li>
+ <li>«Остановилась» = v = 0: вся кинетическая энергия ушла на подъём по потенциалу.</li>
+ <li>Проверь знак: положительная частица тормозит, если летит к более высокому потенциалу.</li>
+</ol>
+
+</main>
+
+<script>
+{
+const parse=s=>{s=String(s).trim().replace(/\s/g,'').replace(/,/g,'.').replace(/[·×]/g,'*').replace(/(\d)x(\d)/gi,'$1*$2').replace(/−/g,'-').replace(/\^/g,'**');if(!s||!/^[0-9.eE+\-*/()]+$/.test(s))return NaN;try{const v=Function('"use strict";return('+s+')')();return typeof v==='number'?v:NaN}catch(e){return NaN}};
+const near=(v,a)=>a===0?Math.abs(v)<1e-9:Math.abs(v-a)<=Math.abs(a)*0.02;
+const why=(v,a)=>{if(isNaN(v))return'не понял число';if(a!==0&&near(-v,a))return'проверь знак';if(a!==0)for(const f of[100,1000,1e4,1e6,1e9])if(near(v*f,a)||near(v/f,a))return'проверь единицы (см → м? nC → C?)';return'не сходится'};
+let KEY='elec-final-done',done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
+const cards=[...document.querySelectorAll('.card')];
+const nav=document.getElementById('nav');
+nav.innerHTML=cards.map(c=>`<a href="#${c.id}" data-for="${c.id}">${c.dataset.name}</a>`).join('')+'<a href="#trainer">Тренажёр</a><a href="#algo">Алгоритм</a>';
+const paint=()=>{cards.forEach(c=>{const d=done.has(c.id);c.classList.toggle('done',d);nav.querySelector(`[data-for="${c.id}"]`).classList.toggle('done',d)});document.getElementById('pt').textContent=`Готово ${done.size} из ${cards.length}`;document.getElementById('pb').style.width=(done.size/cards.length*100)+'%';try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch(e){}};
+const mark=c=>{done.add(c.id);paint()};
+cards.forEach(c=>{
+ const fb=c.querySelector('.fb');
+ c.querySelector('.self')?.addEventListener('click',()=>{fb.textContent='Отлично, идём дальше';fb.className='fb ok';mark(c)});
+ c.querySelector('.chk')?.addEventListener('click',()=>{
+  const msgs=[];let all=true;
+  c.querySelectorAll('input[data-ans]').forEach(i=>{const a=+i.dataset.ans,v=parse(i.value),ok=near(v,a);i.classList.toggle('ok',ok);i.classList.toggle('bad',!ok);if(!ok){all=false;const lab=i.parentElement.textContent.split('=')[0].trim();msgs.push(`${lab}: ${why(v,a)}`)}});
+  c.querySelectorAll('.radio').forEach(r=>{const sel=r.querySelector('input:checked');if(!sel||!sel.dataset.right){all=false;msgs.push(sel?'выбор неверный':'выбери вариант')}});
+  fb.textContent=all?'Верно!':msgs.join(' · ');fb.className='fb '+(all?'ok':'bad');if(all)mark(c);
+ });
+});
+paint();
+
+// graphs
+const X=x=>40+x*540, ns='http://www.w3.org/2000/svg';
+const draw=(id,fn,ymax,labels,unit)=>{const s=document.getElementById(id);if(!s)return;const Y=v=>220-v/ymax*180;let d='',pts=[];
+ const seg=(a,b)=>{let p='';for(let i=0;i<=60;i++){const x=a+(b-a)*i/60;p+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(fn(x)).toFixed(1)}return p};
+ d=seg(0,0.4)+seg(0.4,0.6)+seg(0.6,1);
+ let h=`<line x1="40" y1="220" x2="590" y2="220" stroke="currentColor" opacity=".5"/><line x1="40" y1="20" x2="40" y2="220" stroke="currentColor" opacity=".5"/>`;
+ h+=`<rect x="${X(.4)}" y="20" width="${X(.6)-X(.4)}" height="200" fill="#1240e0" opacity=".08"/>`;
+ h+=`<path d="${d}" fill="none" stroke="#1240e0" stroke-width="3"/>`;
+ for(const [x,n] of [[0,'A'],[.4,'B'],[.5,'C'],[.6,"B′"],[1,'F']])h+=`<text x="${X(x)}" y="242" text-anchor="middle" font-size="15" fill="currentColor">${n}</text>`;
+ for(const [x,v,t] of labels)h+=`<text x="${X(x)}" y="${Y(v)-10}" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">${t}</text>`;
+ h+=`<text x="46" y="16" font-size="14" fill="currentColor">${unit}</text><text x="${X(.5)}" y="36" text-anchor="middle" font-size="13" fill="currentColor" opacity=".7">внутри шара</text>`;
+ s.innerHTML=h;s.style.color='var(--ink)'};
+draw('gphi',x=>{const r=Math.abs(x-.5);return r<.1?360:36/r},400,[[0,72,'72'],[.4,360,'360'],[1,72,'72']],'φ, V');
+draw('gE',x=>{const r=Math.abs(x-.5);return r<.1?0:36/(r*r)},4000,[[0,144,'144'],[.4,3600,'3600'],[.6,3600,'3600'],[1,144,'144']],'|E|, V/m');
+
+// trainer
+let seed=1;try{seed=+(localStorage.getItem('elec-tr-seed')||1)}catch(e){}
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const pick=(r,arr)=>arr[Math.floor(r()*arr.length)];
+const fmt=v=>{if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));if(e>=-1&&e<5)return(+v.toPrecision(3)).toString();return(v/10**e).toPrecision(3).replace(/\.?0+$/,'')+'·10^'+e};
+let T;
+const gen=()=>{const r=rng(seed*7919);for(let k=0;k<200;k++){const V=pick(r,[800,1000,1200,1600,2000,2400]),d=pick(r,[.02,.04,.05]),m=pick(r,[1e-12,2e-12,4e-12]),q=2e-10,R=pick(r,[.05,.1]),AC=pick(r,[.3,.4,.5,.6]),Q=pick(r,[1,2,3,4,5])*1e-9,kk=9e9;
+ const E=V/d,VOA=V/2,vA=Math.sqrt(2*q*VOA/m),phB=kk*Q/R,phA=kk*Q/AC,vB2=vA*vA-2*q*(phB-phA)/m;
+ if(vB2>0.15*vA*vA&&vB2<0.9*vA*vA){const vB=Math.sqrt(vB2);return{V,d,m,q,R,AC,Q,ans:[E,VOA,vA,phB,vB,2*R/vB]}}}};
+const showT=()=>{T=gen();const g=T;document.getElementById('trData').innerHTML=[`V = ${g.V} V`,`d = ${g.d*100} cm`,`m = ${fmt(g.m)} kg`,`q = +2·10^-10 C`,`R = ${g.R*100} cm`,`AC = CF = ${g.AC*100} cm`,`Q = +${fmt(g.Q*1e9)} nC`,`O посередине, старт из покоя`].map(t=>`<div>${t}</div>`).join('');document.getElementById('trAns').hidden=true;document.getElementById('trFb').textContent=''};
+showT();
+const ins=[1,2,3,4,5,6].map(i=>document.getElementById('tr'+i));
+document.getElementById('trChk').addEventListener('click',()=>{let n=0;ins.forEach((i,k)=>{const ok=near(parse(i.value),T.ans[k]);i.classList.toggle('ok',ok);i.classList.toggle('bad',!ok);if(ok)n++});const f=document.getElementById('trFb');f.textContent=n===6?'Все 6 верно! Жми «Новые числа».':`Верно ${n} из 6`;f.className='fb '+(n===6?'ok':'bad')});
+document.getElementById('trShow').addEventListener('click',()=>{const a=document.getElementById('trAns');const L=['E','V_OA','v_A','φ шара','v внутри','t внутри'];a.textContent=T.ans.map((v,k)=>`${L[k]} = ${fmt(v)}`).join(' · ');a.hidden=false});
+document.getElementById('trNew').addEventListener('click',()=>{seed++;try{localStorage.setItem('elec-tr-seed',seed)}catch(e){}ins.forEach(i=>{i.value='';i.className=''});showT()});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
