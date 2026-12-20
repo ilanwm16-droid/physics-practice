@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1240e0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Электростатика">
+<script src="app.js" defer></script>
 <title>Подготовка к бгруту: частица и проводящий шар</title>
 <meta name="description" content="Задача по электростатике в стиле бгрута: частица между пластинами и полый проводящий шар. Разбор с автопроверкой ответов, тренажёр и נוסחאון с отметками.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,6 +35,9 @@ a.card span{font-size:15px;color:var(--mute)}
 .imgs a{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
 .imgs img{width:100%;height:auto;display:block}
 .imgs p{margin:0;padding:6px 10px;font-size:14px;color:#14161c}
+.inst{background:var(--zone);border-radius:12px;padding:12px 16px;margin-top:12px}
+.inst p{margin:6px 0}
+.inst button{font:600 16px Heebo,Arial,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--acc);color:#fff;margin:6px 0}
 footer{font-size:14px;color:var(--mute);margin-top:40px}
 </style>
 </head>
@@ -42,6 +53,14 @@ footer{font-size:14px;color:var(--mute);margin-top:40px}
  <a class="card" href="zadacha.html"><span class="step">1</span><b>Итоговая задача</b><span>Условие на иврите, 100 баллов: пластины, шар, графики, остановка. Ответы спрятаны внизу.</span></a>
  <a class="card" href="razbor.html"><span class="step">2</span><b>Разбор с автопроверкой</b><span>По каждому пункту: куда смотреть, поле для ответа, подсказка, решение и ловушка. В конце тренажёр с новыми числами.</span></a>
  <a class="card" href="trenirovka.html"><span class="step">+</span><b>Тренировочная задача</b><span>Попроще, тот же сюжет. С полным решением на иврите.</span></a>
+</div>
+
+<h2>Поставить на телефон как приложение</h2>
+<div class="inst">
+ <button id="installBtn" hidden>Установить на телефон</button>
+ <p><b>Android (Chrome):</b> меню ⋮ → «Добавить на главный экран» или «Установить приложение».</p>
+ <p><b>iPhone (Safari):</b> кнопка «Поделиться» □↑ → «На экран „Домой“».</p>
+ <p>Иконка появится рядом с остальными приложениями. После первого открытия сайт работает и без интернета, прогресс сохраняется на телефоне.</p>
 </div>
 
 <h2>נוסחאון с отметками: какая формула для какого пункта</h2>

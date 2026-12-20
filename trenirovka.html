@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1240e0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Электростатика">
+<script src="app.js" defer></script>
 <title>שאלה בחשמל: לוחות וכדורים מוליכים</title>
 <meta name="claude:search" content="An electrostatics exam question in Hebrew, in the style of an Israeli physics matriculation exam. A charged particle accelerates between parallel plates, then flies through two tiny holes in a charged hollow conducting sphere. Includes a labelled diagram, graded sub-questions with points, and a hidden worked solution.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,6 +45,7 @@ summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 details h3{font-size:17px;margin:22px 0 4px}
 details p{margin:4px 0}
 .ans{color:var(--acc);font-weight:700}
+@media(max-width:700px){.m{white-space:normal;max-width:100%}}
 </style>
 </head>
 <body>

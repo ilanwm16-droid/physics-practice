@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1240e0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Электростатика">
+<script src="app.js" defer></script>
 <title>שאלת סיכום: לוחות וכדור מוליך</title>
 <meta name="claude:search" content="A harder final electrostatics exam question in Hebrew, in the style of an Israeli physics matriculation exam. A charged particle accelerates between parallel plates, then flies through two tiny holes in a charged hollow conducting sphere; the student finds the sphere's charge, sketches field and potential graphs, compares times and analyses a stopping-and-return case. Includes a labelled diagram, points per item and hidden final answers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,7 +42,12 @@ aside .mini svg{width:100%;height:auto;background:var(--zone);border-radius:8px;
  aside h3,aside .mini,.dv small{display:none}
  .dl{display:flex;flex-wrap:wrap;gap:4px}
  .dv{padding:2px 8px}.dv .m{font-size:13px}
+ aside .dtog{display:flex}
+ aside.shut .dl{display:none}
+ main .m{white-space:normal;max-width:100%}
 }
+.dtog{display:none;align-items:center;justify-content:space-between;width:100%;min-height:36px;margin:0 0 6px;padding:0 10px;font:600 15px Heebo,Arial,sans-serif;color:var(--acc);background:var(--zone);border:0;border-radius:8px;cursor:pointer}
+aside.shut .dtog{margin:0}
 h2{font-size:22px;margin:34px 0 8px;color:var(--acc)}
 .m{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap;font-weight:500}
 figure{margin:18px 0;background:var(--zone);border-radius:10px;padding:10px}
@@ -67,6 +80,7 @@ details li{margin:6px 0}
 <aside aria-label="נתוני השאלה">
 <h3>נתונים</h3>
 <div class="mini"></div>
+<button type="button" class="dtog" id="dtog" aria-expanded="true"><span>נתונים</span><span id="dtogt">הסתר ▴</span></button>
 <div class="dl">
 <div class="dv"><small>נקודת השחרור</small><span class="m">O</span> באמצע, ממנוחה</div>
 <div class="dv"><small>מרחק בין הלוחות</small><span class="m">d = 4 cm</span></div>
@@ -198,6 +212,7 @@ details li{margin:6px 0}
 
 </main>
 </div>
-<script>{const sv=document.querySelector('figure svg'),mi=document.querySelector('aside .mini');if(sv&&mi){const c=sv.cloneNode(true);c.removeAttribute('role');c.setAttribute('aria-hidden','true');mi.append(c)}}</script>
+<script>{const sv=document.querySelector('figure svg'),mi=document.querySelector('aside .mini');if(sv&&mi){const c=sv.cloneNode(true);c.removeAttribute('role');c.setAttribute('aria-hidden','true');mi.append(c)}}
+{const a=document.querySelector('aside'),b=document.getElementById('dtog'),t=document.getElementById('dtogt');const set=shut=>{a.classList.toggle('shut',shut);b.setAttribute('aria-expanded',!shut);t.textContent=shut?'הצג ▾':'הסתר ▴';try{localStorage.setItem('elec-data-shut',shut?'1':'')}catch(e){}};let s0=false;try{s0=!!localStorage.getItem('elec-data-shut')}catch(e){}set(s0);b.addEventListener('click',()=>set(!a.classList.contains('shut')))}</script>
 </body>
 </html>
